@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import {ChatService} from "../../services/chat.service";
 
 @Component({
   selector: 'app-chat',
@@ -7,9 +8,32 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ChatComponent implements OnInit {
 
-  constructor() { }
+  messages: any[] = [];
+  userMessage: string = '';
+  supportMessage: string = '';
 
-  ngOnInit(): void {
+  constructor(private chatService: ChatService) {}
+
+  ngOnInit() {
+    this.chatService.messages$.subscribe(msg => this.messages.push(msg));
+  }
+
+  sendUser() {
+    this.chatService.sendMessage({
+      userId: 1,
+      sender: 'Utilisateur',
+      content: this.userMessage
+    });
+    this.userMessage = '';
+  }
+
+  sendSupport() {
+    this.chatService.sendMessage({
+      userId: 2,
+      sender: 'Support client',
+      content: this.supportMessage
+    });
+    this.supportMessage = '';
   }
 
 }

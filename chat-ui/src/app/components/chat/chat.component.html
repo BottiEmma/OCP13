@@ -1,1 +1,11 @@
-<p>chat works!</p>
+<div>
+  <h4>Utilisateur</h4>
+  <div *ngFor="let msg of messages">{{ msg.sender }} : {{ msg.content }}</div>
+  <input [(ngModel)]="userMessage" (keyup.enter)="sendUser()" placeholder="Message..." />
+</div>
+
+<div>
+  <h4>Support client</h4>
+  <div *ngFor="let msg of messages">{{ msg.sender }} : {{ msg.content }}</div>
+  <input [(ngModel)]="supportMessage" (keyup.enter)="sendSupport()" placeholder="Message..." />
+</div>
