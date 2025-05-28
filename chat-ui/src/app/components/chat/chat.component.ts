@@ -8,6 +8,7 @@ import {ChatService} from "../../services/chat.service";
 })
 export class ChatComponent implements OnInit {
 
+  currentView: 'user' | 'support' = 'user';
   messages: any[] = [];
   userMessage: string = '';
   supportMessage: string = '';
@@ -22,7 +23,8 @@ export class ChatComponent implements OnInit {
     this.chatService.sendMessage({
       userId: 1,
       sender: 'Utilisateur',
-      content: this.userMessage
+      content: this.userMessage,
+      timestamp: new Date().toISOString()
     });
     this.userMessage = '';
   }
@@ -31,7 +33,8 @@ export class ChatComponent implements OnInit {
     this.chatService.sendMessage({
       userId: 2,
       sender: 'Support client',
-      content: this.supportMessage
+      content: this.supportMessage,
+      timestamp: new Date().toISOString()
     });
     this.supportMessage = '';
   }

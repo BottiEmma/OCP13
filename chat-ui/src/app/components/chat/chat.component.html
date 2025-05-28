@@ -1,11 +1,25 @@
-<div>
-  <h4>Utilisateur</h4>
-  <div *ngFor="let msg of messages">{{ msg.sender }} : {{ msg.content }}</div>
-  <input [(ngModel)]="userMessage" (keyup.enter)="sendUser()" placeholder="Message..." />
+<div class="chat-container">
+  <div class="tabs">
+    <button [class.active]="currentView === 'user'" (click)="currentView = 'user'">Utilisateur</button>
+    <button [class.active]="currentView === 'support'" (click)="currentView = 'support'">Support client</button>
+  </div>
+<div class="chat-box" *ngIf="currentView === 'user'">
+  <div class="chat-header">Utilisateur</div>
+  <div *ngFor="let msg of messages" class="message"><span class="sender">{{ msg.sender }}</span>: {{ msg.content }}
+    <div class="timestamp">{{ msg.timestamp | date: 'd/M/yy, h:mm' }}</div>
+  </div>
+  <div class="message-input">
+    <input [(ngModel)]="userMessage" (keyup.enter)="sendUser()" placeholder="Message..." />
+  </div>
 </div>
 
-<div>
-  <h4>Support client</h4>
-  <div *ngFor="let msg of messages">{{ msg.sender }} : {{ msg.content }}</div>
+<div class="chat-box" *ngIf="currentView === 'support'">
+  <div class="chat-header">Support client</div>
+  <div *ngFor="let msg of messages" class="message"><span class="sender">{{ msg.sender }}</span>: {{ msg.content }}
+    <div class="timestamp">{{ msg.timestamp | date: 'd/M/yy, h:mm'}}</div>
+  </div>
+  <div class="message-input">
   <input [(ngModel)]="supportMessage" (keyup.enter)="sendSupport()" placeholder="Message..." />
+  </div>
+</div>
 </div>
